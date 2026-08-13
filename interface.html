@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit details</title>
+  <link rel="stylesheet" href="stylesheet.css">
+</head>
+
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="interface.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="form-container">
+    <h2>Enter Details</h2>
+
+    <label for="name">Name:</label>
+    <input type="text" id="name">
+
+    <label for="age">Age:</label>
+    <input type="number" id="age">
+
+    <label for="contact">Contact Number:</label>
+    <input type="text" id="contact">
+
+    <label for="information">Information:</label>
+    <textarea rows="4" id="information"></textarea>
+
+    <label for="image">Upload Image:</label>
+    <input type="file" id="image">
+
+    <label for="reward">Reward:</label>
+    <input type="text" id="reward">
+
+    <div class="btn-row">
+      <button id="submitBtn" onclick="submitData()">Submit</button>
+      <button id="viewBtn" onclick="viewData()">View Missing Person</button>
+    </div>
+  </div>
+
+  <script>
+    // Capture username passed from login/register page and store it
+    let params = new URLSearchParams(window.location.search);
+    let loggedInUser = params.get("username");
+
+    if (loggedInUser) {
+      localStorage.setItem("currentUser", loggedInUser);
+    }
+
+    // If no user is logged in at all, send back to login page
+    if (!localStorage.getItem("currentUser")) {
+      alert("Please login first!");
+      window.location.href = "user.interface.html";
+    }
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
